@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <title>Virtual Wallet | Customer Support</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">V</span><span>VIRTUAL <b>WALLET</b><small>MONETIZATION / WITHDRAWAL PORTAL</small></span></a>
+    <nav><a href="#support">Support</a><a href="#process">How it works</a><button class="nav-admin" id="admin-open">Admin</button></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> CUSTOMER SUPPORT CENTRE</div>
+      <h1>How can we<br><em>help you today?</em></h1>
+      <p class="hero-copy">Send our support team your question or concern. Every inquiry is recorded and reviewed by our team.</p>
+      <div class="hero-tags"><span>Secure inquiry form</span><span>Human support team</span><span>Reference tracking</span></div>
+      <div class="hero-orbit"><div class="orbit-ring"></div><div class="orbit-core">VW</div><span class="orbit-dot dot-a"></span><span class="orbit-dot dot-b"></span><span class="orbit-dot dot-c"></span></div>
+    </section>
+
+    <section class="support-grid" id="support">
+      <div class="side-copy">
+        <div class="section-kicker">WE'RE HERE TO LISTEN</div>
+        <h2>Tell us what<br>you need help with.</h2>
+        <p>Complete the form with accurate contact details and a clear description. Please do not include passwords, one-time codes, recovery phrases or private keys.</p>
+        <div class="help-card"><div class="help-icon">✦</div><div><b>What happens next?</b><span>Your request is assigned a reference number and sent to our support inbox for review.</span></div></div>
+        <div class="contact-line"><span class="contact-dot"></span> Support inquiries are monitored by our team</div>
+      </div>
+      <div class="form-card">
+        <div class="form-heading"><div><span class="section-kicker">SUPPORT REQUEST</span><h3>Submit an inquiry</h3></div><span class="secure-badge">● PRIVATE FORM</span></div>
+        <form id="inquiry-form">
+          <label class="hp">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+          <div class="field-row">
+            <label>Full name <span>*</span><input name="full_name" placeholder="Your full name" maxlength="120" required></label>
+            <label>Email address <span>*</span><input name="email" type="email" placeholder="you@example.com" maxlength="254" required></label>
+          </div>
+          <div class="field-row">
+            <label>Phone number <small>OPTIONAL</small><input name="phone" placeholder="Include country code" maxlength="40"></label>
+            <label>Inquiry category <span>*</span><select name="category" required><option value="">Select a category</option><option>Account question</option><option>Wallet support</option><option>Withdrawal inquiry</option><option>Transaction question</option><option>Technical issue</option><option>General inquiry</option><option>Other</option></select></label>
+          </div>
+          <label>Subject <span>*</span><input name="subject" placeholder="Briefly describe your inquiry" maxlength="160" required></label>
+          <label>How can we help? <span>*</span><textarea name="message" rows="5" minlength="10" maxlength="5000" placeholder="Provide the details our support team should know..." required></textarea><small class="field-note">Do not share passwords, OTPs, seed phrases or private keys.</small></label>
+          <button class="submit-btn" type="submit"><span>Send inquiry</span><b>↗</b></button>
+          <p class="form-message" id="form-message" role="status"></p>
+          <p class="fine-print">By submitting, you confirm the information provided is accurate and may be used to respond to your inquiry.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="process" id="process">
+      <div class="section-kicker">A CLEAR SUPPORT PROCESS</div><h2>From question to response.</h2>
+      <div class="steps"><article><span>01</span><h4>Send your inquiry</h4><p>Tell us what happened and how we can reach you.</p></article><article><span>02</span><h4>We review it</h4><p>Your request is recorded for the support team to review.</p></article><article><span>03</span><h4>We follow up</h4><p>Our team can respond using the email address you provide.</p></article></div>
+    </section>
+  </main>
+  <footer><div class="brand footer-brand"><span class="brand-mark">V</span><span>VIRTUAL <b>WALLET</b><small>MONETIZATION / WITHDRAWAL PORTAL</small></span></div><span>Customer Support Centre</span><span>© <span id="year"></span> Virtual Wallet Portal</span></footer>
+
+  <div class="modal-backdrop" id="admin-modal" aria-hidden="true">
+    <section class="admin-modal">
+      <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+      <div class="section-kicker">STAFF ACCESS</div><h3>Admin sign in</h3><p>Authorized support personnel only.</p>
+      <form id="login-form"><label>Username<input name="username" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="submit-btn">Sign in <b>↗</b></button><p class="form-message" id="login-message" role="status"></p></form>
+    </section>
+  </div>
+
+  <section class="dashboard" id="dashboard" hidden>
+    <div class="dash-top"><div><div class="section-kicker">SUPPORT OPERATIONS</div><h2>Inquiry dashboard</h2></div><div class="dash-actions"><button id="export-btn" class="outline-btn">↓ Export CSV</button><button id="logout-btn" class="outline-btn">Sign out</button></div></div>
+    <div class="dash-filters"><input id="search-input" placeholder="Search name, email, subject or ID"><select id="status-filter"><option value="">All statuses</option><option>Pending</option><option>In Progress</option><option>Resolved</option></select><button id="refresh-btn" class="outline-btn">Refresh</button></div>
+    <div id="inquiry-list" class="inquiry-list"></div>
+    <p class="form-message" id="dash-message" role="status"></p>
+  </section>
+  <script src="/app.js" defer></script>
+</body></html>
